@@ -28,6 +28,7 @@ npx github:jdecore/mis-skills design --global
 
 | Categoría | Skill | Propósito e Inspiración |
 | :--- | :--- | :--- |
+| **design** | **`anti-slop-real`** | **Editorial 2020 & Instrumentación Técnica (Apple WWDC20)**: Cero card soup, bandas full-bleed, divisores de 1px, tablas densas, barra horizontal de métricas y lista negra estricta de clichés de IA. |
 | **design** | **`anti-vibecoding`** | **Diseño de Hardware (Apple · Huawei · Xiaomi)**: Erradica el AI/vibecoding slop (sin barras de color invasivas arriba, logo a la izquierda, sin textos diminutos < 12px, sin texto fantasma, jerarquía de radios y tarjetas de precisión). |
 | **design** | `brutal-nouveau-core` & `web` | Sistema de diseño Brutal Nouveau, siluetas asimétricas y paleta Mercado al Atardecer. |
 | **testing** | `unit-and-integration` | Pruebas robustas con Vitest, Playwright y aislamiento de red. |
