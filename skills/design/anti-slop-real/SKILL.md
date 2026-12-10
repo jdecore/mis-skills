@@ -19,7 +19,11 @@ allowed-tools: Read Write Edit Glob Grep
   1. **Lienzo blanco puro (`#FFFFFF`):** El fondo blanco actúa únicamente como **separador fino (`12px` / `gap-3`, `px-3`)** entre paneles grandes.
   2. **Paneles cuadrados (`rounded-none`, `0px` de radio) a pantalla completa:** Cada panel ocupa todo el ancho (1 columna) o la mitad exacta (2 columnas `lg:grid-cols-2 gap-3`), aprovechando toda la pantalla.
   3. **Alternancia de fondo con propósito:** Nunca usar blanco sobre blanco. Alternar paneles **gris claro (`#F5F5F7`)** y **negro profundo (`#0A0A0C`)** para crear ritmo visual y jerarquía entre historia, controles y métricas.
-  4. **Un solo mensaje por panel:** Cada panel cuenta un paso claro de la historia del producto.
+  4. **Storytelling de un solo producto (estilo Apple iPhone Duo):**
+     - **Acto 1 (Hero puro):** Nombre del producto + titular nativo grueso (`Helvetica Neue Heavy`, `weight: 900`) + 1 subtítulo. **Sin botones de acción que distraigan arriba.**
+     - **Acto 2 (El Problema):** Bloque centrado sobre blanco con título fuerte y párrafo donde la frase clave va resaltada en tinta fuerte (`font-semibold text-ink`).
+     - **Acto 3 (La Solución en vivo):** Paneles interactivos alternando tono cálido claro (`#F4F1EA`) y carbón cálido (`#141311`).
+     - **Acto 4 (Cierre y Acción):** Evidencia/resultados y el botón de exportación o acción final al terminar la historia.
 
 ---
 
