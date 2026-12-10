@@ -1,70 +1,71 @@
 ---
 name: anti-slop-real
-description: "Sistema de diseño anti-slop real (Editorial 2020 / Instrumentación Técnica, inspirado en Apple WWDC20): erradica el exceso de cards, gradientes de IA y layouts repetitivos, reemplazándolos por bandas full-bleed, divisores de 1px, tablas densas y un solo foco por pantalla."
+description: "Sistema de diseño anti-slop real estilo Apple.com: lienzo blanco puro como separador fino (12px) entre paneles cuadrados (0px) a pantalla completa que alternan gris claro (#F5F5F7) y negro (#0A0A0C), narrativa paso a paso y solo tipografía mediana y grande."
 allowed-tools: Read Write Edit Glob Grep
 ---
-# anti-slop-real — Diseño Editorial 2020 & Instrumentación Técnica (Cero Card Soup)
+# anti-slop-real — Sistema Apple.com (Paneles Cuadrados a Pantalla Completa)
 
-> Reglas estrictas y no negociables para construir interfaces que parezcan **diseñadas por humanos** (referencia: Apple WWDC20, software de ingeniería y diseño editorial limpio), eliminando de raíz el *AI slop*.
+> Reglas estrictas para erradicar el *AI slop* y construir interfaces limpias, narrativas y de alto contraste inspiradas directamente en **Apple.com**.
 
 ---
 
-## 1. Ley #1: Prohibido el "Card Soup" (Reemplazos Obligatorios)
-
-El mayor delator de una interfaz generada por IA es encerrar cada dato, bloque o función dentro de una tarjeta (`rounded-xl border shadow bg-card`) repetida en grids de 3 o 4 columnas.
+## 1. Estructura de Pantalla Completa (Cero Cards Redondeadas Flotantes)
 
 * **PROHIBIDO:**
-  - Grids de 3–4 tarjetas idénticas con ícono en cajita redondeada + título + 2 líneas de texto.
-  - Tarjetas anidadas dentro de otras tarjetas (*card inside a card*).
-  - Bento grids decorativos sin necesidad funcional.
-  - Envolver cada KPI en una caja individual con fondo y borde.
-* **SUSTITUTOS OBLIGATORIOS (elige según el contenido):**
-  1. **Bandas Full-Bleed:** Secciones de ancho completo separadas por espacio negativo generoso (`py-16` a `py-24`) o un único divisor horizontal de `1px` (`border-t border-white/10` en oscuro o `border-neutral-200` en claro).
-  2. **Barra Horizontal de Métricas:** KPIs en una sola franja horizontal separados por divisores verticales finos (`divide-x`), sin cajas ni sombras.
-  3. **Tablas Técnicas / Editoriales:** Para datos, telemetría o QA, usa tablas limpias con divisores horizontales de `1px`, alineación tabular (`tabular-nums`) y tipografía monoespaciada para cifras y estados (`PASS / WARN / FAIL`).
-  4. **Split Asimétrico (2 columnas):** Controles o texto limpio a un lado, gráfica o visual protagonista al otro, sobre el mismo lienzo base.
+  - Cards pequeñas con bordes redondeados (`rounded-xl`, `rounded-2xl`), sombras difusas (`shadow-lg`) y grids repetitivos de 3–4 cajitas con íconos.
+  - Contenedores estrechos con márgenes vacíos enormes a los lados.
+  - Cards anidadas dentro de otras cards (*card inside a card*).
+* **PATRÓN OBLIGATORIO (Apple.com Grid):**
+  1. **Lienzo blanco puro (`#FFFFFF`):** El fondo blanco actúa únicamente como **separador fino (`12px` / `gap-3`, `px-3`)** entre paneles grandes.
+  2. **Paneles cuadrados (`rounded-none`, `0px` de radio) a pantalla completa:** Cada panel ocupa todo el ancho (1 columna) o la mitad exacta (2 columnas `lg:grid-cols-2 gap-3`), aprovechando toda la pantalla.
+  3. **Alternancia de fondo con propósito:** Nunca usar blanco sobre blanco. Alternar paneles **gris claro (`#F5F5F7`)** y **negro profundo (`#0A0A0C`)** para crear ritmo visual y jerarquía entre historia, controles y métricas.
+  4. **Un solo mensaje por panel:** Cada panel cuenta un paso claro de la historia del producto.
 
 ---
 
-## 2. Ley #2: Un Solo Foco por Pantalla (Patrón WWDC20)
+## 2. Tipografía: Solo Mediana y Grande (Cero Letras Pequeñas)
 
-Inspirado en las landings editoriales de 2020:
-* **Barra superior (Header):** 1 sola fila limpia con divisor inferior sutil (`1px`), marca a la izquierda, enlaces de texto plano a la derecha y **máximo 1 botón CTA primario**.
-* **Hero:** Un titular rotundo y breve, un subtítulo honesto de 1–2 líneas, un dato contextual opcional (fecha/versión) y **un solo visual protagonista** a sangre completa. Sin badges brillantes flotando encima del título.
-* **Ritmo vertical:** Cada pantalla (viewport `1440×900` / `1280×800`) comunica una sola idea principal.
-
----
-
-## 3. Ley #3: Lista Negra de Clichés de IA (Rechazo Inmediato)
-
-Antes de entregar cualquier vista, rechaza y elimina:
-- **Gradientes morado/índigo/neón** (`purple-to-indigo`, glows difusos detrás de títulos o botones).
-- **Eyebrows / cejas decorativas** encima de los títulos (`// AI-POWERED`, `01 · FEATURES`, píldoras con puntito verde parpadeante).
-- **Glassmorphism masivo** (`backdrop-blur` aplicado a todo en lugar de fondos sólidos de alto contraste).
-- **Fiebre de píldoras:** `rounded-full` se reserva solo para el CTA principal o un control segmentado puntual; inputs, tablas y paneles usan radios sobrios (`0px` a `8px`).
-- **Animaciones innecesarias:** Cero `fade-in` al hacer scroll en cada sección y cero `transition-all`. Usa transiciones puntuales de `120ms–160ms` solo en `opacity`, `color` o `border-color`.
-- **Micro-textos ilegibles (`text-xs` PROHIBIDO):** **Nunca usar `text-xs` (12px) ni textos menores a `14px` (`text-sm`)** en etiquetas de KPI, subtítulos de controles, descripciones o cabecera. Prohibido poner subtítulos técnicos pequeños al lado del logo (ej. `ISO 12219-1 · Telemetry QA`). Todo texto visible debe ser mínimo `14px–16px` con contraste alto.
-- **Tipografía de Hero Editorial:** Titular de impacto en peso `800` (`font-extrabold italic`) con tracking apretado (`-0.035em`) y remate de color editorial en la frase final para comunicar el propósito en menos de 3 segundos.
-- **Auto-explicación obligatoria:** Toda herramienta técnica debe explicar en 1 línea clara qué problema resuelve y qué debe hacer el usuario (pasos 1 → 2 → 3), sin asumir contexto previo.
-- **Gráficas legibles (cero solapamientos):** Leyenda siempre separada de los ejes (`bottom: 0`), márgenes generosos (`grid.right >= 72`) y etiquetas de líneas de umbral siempre con `position: 'insideEndTop'` para evitar recortes.
+* **PROHIBIDO:**
+  - `text-xs` (`12px`) o cualquier texto menor a `15px–16px` en etiquetas, subtítulos, métricas, cabecera o tablas.
+  - Subtítulos técnicos pequeños al lado del logo (ej. `v1.0 · ISO · AI-POWERED`).
+  - Eyebrows / cejas decorativas en mayúsculas encima de los títulos.
+* **ESCALA OBLIGATORIA:**
+  - **Hero H1:** `48px–60px` (`text-5xl sm:text-6xl`), peso `700`, tracking apretado (`-0.025em`), máximo 7–8 palabras.
+  - **Subtítulo Hero:** `20px–24px` (`text-xl sm:text-2xl`), 1 sola oración clara.
+  - **Títulos de panel (H2):** `30px–36px` (`text-3xl sm:text-4xl`), peso `700`.
+  - **Cuerpo, etiquetas, botones y tablas:** `16px–18px` (`text-base` / `text-lg`) con contraste alto.
+  - **Cifras y estados técnicos:** Tipografía monoespaciada con `tabular-nums` (`font-mono-tabular`).
 
 ---
 
-## 4. Ley #4: Paleta y Tipografía de Ingeniería
+## 3. Paleta y Controles (Tokens Obligatorios)
 
-* **Fondos sólidos y honestos:**
-  - *Modo Oscuro Editorial (WWDC20):* Fondo `#000000` o `#0A0A0B`, texto principal `#F5F5F7`, texto secundario `#A1A1AA`, divisores `rgba(255,255,255,0.12)`.
-  - *Modo Claro Técnico (Laboratorio):* Fondo `#FFFFFF` o `#FAFAFA`, texto principal `#09090B`, texto secundario `#52525B`, divisores `#E4E4E7`.
-* **Color con propósito:** Un único color de acento para acciones primarias (ej. azul `#0071E3` o equivalente sobrio) + colores semánticos **únicamente** para estados reales (`PASS`, `WARN`, `FAIL`).
-* **Tipografía:** Sans-serif nítida para interfaz (`IBM Plex Sans`, `SF Pro` / `system-ui`) + Monoespaciada (`IBM Plex Mono` o `JetBrains Mono`) para métricas, timestamps, logs y resultados de QA.
+Define siempre los colores en `@theme` (cero `#hex` sueltos en JSX):
+- `--color-gutter: #ffffff` (separadores)
+- `--color-tile-light: #f5f5f7` (panel claro)
+- `--color-tile-dark: #0a0a0c` (panel oscuro)
+- `--color-ink: #1d1d1f` / `--color-ink-muted: #424245`
+- `--color-ink-light: #f5f5f7` / `--color-ink-light-muted: #a1a1a6`
+- `--color-apple-blue: #0071e3` (CTA primario)
+
+**Botones:**
+- **Píldora (`rounded-full`)** reservada para el CTA principal (`bg-apple-blue text-gutter`), el CTA secundario (`border border-apple-blue text-apple-blue`) y selectores de opción principales.
+- **Prohibidos** los gradientes morado/índigo/neón, el glassmorphism en cards y las animaciones `fade-in` al hacer scroll.
 
 ---
 
-## 5. Checklist Obligatorio Pre-Entrega
+## 4. Gráficas y Datos Legibles
 
-1. [ ] ¿Se eliminaron los grids repetitivos de 3–4 cards y cualquier card anidada?
-2. [ ] ¿La estructura usa bandas full-bleed, divisores de `1px`, barras de métricas o tablas en lugar de cajas flotantes?
-3. [ ] ¿Hay cero gradientes morados/neón y cero eyebrows/cejas decorativas sobre los títulos?
-4. [ ] ¿El header tiene 1 sola fila limpia y máximo 1 CTA primario?
-5. [ ] ¿Las cifras y estados técnicos usan tipografía monoespaciada con `tabular-nums`?
-6. [ ] ¿Todo texto legible mide al menos `13px` con contraste AA/AAA?
+- Leyenda siempre en `bottom: 0` (nunca chocando con los ejes).
+- Márgenes amplios (`grid.left >= 64`, `grid.right >= 72`) y etiquetas de umbral con `position: 'insideEndTop'` para evitar recortes.
+- Explicar en 1 línea clara qué significa la gráfica y qué acción debe tomar el usuario.
+
+---
+
+## 5. Checklist Pre-Entrega
+
+1. [ ] ¿El fondo blanco `#FFFFFF` funciona como separador fino (`gap-3`) entre paneles cuadrados (`0px`) a pantalla completa?
+2. [ ] ¿Los paneles alternan `#F5F5F7` y `#0A0A0C` sin usar cards redondeadas flotantes ni cards anidadas?
+3. [ ] ¿Se eliminó todo `text-xs` (`12px`) y cualquier subtítulo pequeño junto al logo?
+4. [ ] ¿Cada panel cuenta un paso claro de la historia con tipografía mediana (`16px+`) y grande (`32px–60px`)?
+5. [ ] ¿Todos los colores viven en tokens `@theme` y el azul `#0071E3` se reserva para CTAs?
