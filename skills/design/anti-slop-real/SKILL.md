@@ -43,7 +43,10 @@ Antes de entregar cualquier vista, rechaza y elimina:
 - **Glassmorphism masivo** (`backdrop-blur` aplicado a todo en lugar de fondos sólidos de alto contraste).
 - **Fiebre de píldoras:** `rounded-full` se reserva solo para el CTA principal o un control segmentado puntual; inputs, tablas y paneles usan radios sobrios (`0px` a `8px`).
 - **Animaciones innecesarias:** Cero `fade-in` al hacer scroll en cada sección y cero `transition-all`. Usa transiciones puntuales de `120ms–160ms` solo en `opacity`, `color` o `border-color`.
-- **Micro-textos ilegibles:** Nada por debajo de `13px` para lectura humana.
+- **Micro-textos ilegibles (`text-xs` PROHIBIDO):** **Nunca usar `text-xs` (12px) ni textos menores a `14px` (`text-sm`)** en etiquetas de KPI, subtítulos de controles, descripciones o cabecera. Prohibido poner subtítulos técnicos pequeños al lado del logo (ej. `ISO 12219-1 · Telemetry QA`). Todo texto visible debe ser mínimo `14px–16px` con contraste alto.
+- **Tipografía de Hero Editorial:** Titular de impacto en peso `800` (`font-extrabold italic`) con tracking apretado (`-0.035em`) y remate de color editorial en la frase final para comunicar el propósito en menos de 3 segundos.
+- **Auto-explicación obligatoria:** Toda herramienta técnica debe explicar en 1 línea clara qué problema resuelve y qué debe hacer el usuario (pasos 1 → 2 → 3), sin asumir contexto previo.
+- **Gráficas legibles (cero solapamientos):** Leyenda siempre separada de los ejes (`bottom: 0`), márgenes generosos (`grid.right >= 72`) y etiquetas de líneas de umbral siempre con `position: 'insideEndTop'` para evitar recortes.
 
 ---
 
