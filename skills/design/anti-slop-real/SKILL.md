@@ -66,10 +66,20 @@ Define siempre los colores en `@theme` (cero `#hex` sueltos en JSX):
 
 ---
 
-## 5. Checklist Pre-Entrega
+## 5. Optimización Agéntica (Web 2026)
+
+Toda web construida con esta skill debe ser igual de clara para humanos y para agentes de IA:
+- **Toggle flotante `HUMAN | AGENT`** (esquina inferior derecha): en `HUMAN` mantiene el diseño editorial limpio; en `AGENT` renderiza la vista estructurada en Markdown en tiempo real con frontmatter YAML y botón para copiar.
+- **`public/llms.txt`:** Archivo Markdown en la raíz explicando propósito, capacidades y enlaces clave.
+- **`JSON-LD` (`SoftwareApplication` / `WebSite`):** Datos estructurados en `index.html`.
+- **Rendimiento 100/100:** Fuentes nativas (`Helvetica Neue`, `Segoe UI`, `system-ui`, `ui-monospace` — cero bloqueo por Google Fonts), imágenes en **WebP** con `width`/`height` explícitos y `role="img"` en contenedores de gráficas.
+
+---
+
+## 6. Checklist Pre-Entrega
 
 1. [ ] ¿El fondo blanco `#FFFFFF` funciona como separador fino (`gap-3`) entre paneles cuadrados (`0px`) a pantalla completa?
-2. [ ] ¿Los paneles alternan `#F5F5F7` y `#0A0A0C` sin usar cards redondeadas flotantes ni cards anidadas?
+2. [ ] ¿Los paneles usan paleta cálida (`#F4F1EA` + `#141311`) y el Hero es un bloque sólido de color de marca sin botones distractores?
 3. [ ] ¿Se eliminó todo `text-xs` (`12px`) y cualquier subtítulo pequeño junto al logo?
-4. [ ] ¿Cada panel cuenta un paso claro de la historia con tipografía mediana (`16px+`) y grande (`32px–60px`)?
-5. [ ] ¿Todos los colores viven en tokens `@theme` y el azul `#0071E3` se reserva para CTAs?
+4. [ ] ¿Cada panel cuenta un paso claro de la historia con tipografía nativa gruesa (`Helvetica Neue Heavy`) y mediana (`16px+`)?
+5. [ ] ¿Incluye `HUMAN | AGENT`, `/llms.txt`, `JSON-LD` y `AGENTS.md`?
