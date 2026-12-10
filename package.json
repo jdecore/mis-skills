@@ -1,23 +1,24 @@
 {
-  "name": "brutal-nouveau-skill",
-  "version": "1.0.0",
-  "description": "CLI para instalar las skills de Brutal Nouveau y la paleta Mercado al Atardecer en cualquier proyecto o globalmente para Antigravity / Gemini CLI",
+  "name": "mis-skills",
+  "version": "1.1.0",
+  "description": "CLI para instalar skills personalizadas (anti-slop-real, design, testing, qa, security) en cualquier proyecto o globalmente para Antigravity / Gemini CLI / Claude Code",
   "bin": {
-    "brutal-nouveau-skill": "./bin/index.js"
+    "mis-skills": "./bin/index.js"
   },
   "type": "module",
   "keywords": [
-    "brutal-nouveau",
+    "anti-slop",
     "antigravity",
     "skills",
     "tailwind",
-    "design-system"
+    "design-system",
+    "qa"
   ],
-  "author": "Floro & Co",
+  "author": "Juan Enriquez Ramos (jdecore)",
   "license": "MIT",
   "files": [
     "bin",
-    "templates"
+    "skills"
   ],
   "engines": {
     "node": ">=18"

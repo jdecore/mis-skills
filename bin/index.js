@@ -17,18 +17,35 @@ const availableCategories = fs.readdirSync(SKILLS_BASE_DIR, { withFileTypes: tru
   .filter(d => d.isDirectory())
   .map(d => d.name);
 
+const skillIndex = new Map();
+for (const cat of availableCategories) {
+  const catDir = path.join(SKILLS_BASE_DIR, cat);
+  const skillDirs = fs.readdirSync(catDir, { withFileTypes: true }).filter(d => d.isDirectory());
+  for (const skill of skillDirs) {
+    skillIndex.set(skill.name.toLowerCase(), {
+      name: skill.name,
+      category: cat,
+      srcPath: path.join(catDir, skill.name),
+    });
+  }
+}
+
 if (help) {
   console.log('\n--- Mis Skills Installer (CLI Multi-Skill) ---\n');
-  console.log('Instala skills personalizadas (Design, Testing, QA, Security) para Antigravity / Gemini CLI.\n');
+  console.log('Instala skills individuales o por categoria para Antigravity / Gemini CLI / Claude Code.\n');
   console.log('Uso:');
-  console.log('  npx github:jdecore/mis-skills [categoria|--all] [--global]\n');
+  console.log('  npx github:jdecore/mis-skills [skill|categoria|--all] [--global]\n');
   console.log('Categorias disponibles:');
   availableCategories.forEach(c => console.log('  - ' + c));
+  console.log('\nSkills individuales disponibles:');
+  for (const info of skillIndex.values()) {
+    console.log(`  - ${info.name} (${info.category})`);
+  }
   console.log('\nEjemplos:');
-  console.log('  npx github:jdecore/mis-skills testing         (instala solo testing)');
-  console.log('  npx github:jdecore/mis-skills design          (instala diseno Brutal Nouveau)');
-  console.log('  npx github:jdecore/mis-skills --all           (instala todas)');
-  console.log('  npx github:jdecore/mis-skills testing -g      (instala testing globalmente)\n');
+  console.log('  npx github:jdecore/mis-skills anti-slop-real       (instala solo anti-slop-real, sin conflictos)');
+  console.log('  npx github:jdecore/mis-skills testing              (instala toda la categoria testing)');
+  console.log('  npx github:jdecore/mis-skills --all                (instala todas)');
+  console.log('  npx github:jdecore/mis-skills anti-slop-real -g    (instala globalmente)\n');
   process.exit(0);
 }
 
@@ -36,23 +53,33 @@ const targetBaseDir = isGlobal
   ? path.join(os.homedir(), '.gemini', 'config', 'skills')
   : path.join(process.cwd(), '.agents', 'skills');
 
-// Determinar que categorias copiar
-let categoriesToInstall = [];
 const cleanArgs = args.filter(a => !a.startsWith('-'));
+let skillsToInstall = [];
 
 if (isAll || cleanArgs.length === 0 || cleanArgs.includes('all')) {
-  categoriesToInstall = availableCategories;
+  skillsToInstall = Array.from(skillIndex.values());
 } else {
-  const chosen = cleanArgs[0].toLowerCase();
-  if (!availableCategories.includes(chosen)) {
-    console.error('\n[X] Categoria no encontrada: ' + chosen);
-    console.log('Categorias validas: ' + availableCategories.join(', '));
-    process.exit(1);
+  for (const rawTarget of cleanArgs) {
+    const target = rawTarget.toLowerCase();
+    if (skillIndex.has(target)) {
+      skillsToInstall.push(skillIndex.get(target));
+    } else if (availableCategories.includes(target)) {
+      for (const info of skillIndex.values()) {
+        if (info.category === target) skillsToInstall.push(info);
+      }
+    } else {
+      console.error('\n[X] Skill o categoria no encontrada: ' + rawTarget);
+      console.log('Categorias: ' + availableCategories.join(', '));
+      console.log('Skills: ' + Array.from(skillIndex.keys()).join(', '));
+      process.exit(1);
+    }
   }
-  categoriesToInstall = [chosen];
 }
 
-console.log('\n[+] Instalando skills: ' + categoriesToInstall.join(', '));
+// Deduplicate by skill name
+const uniqueSkills = Array.from(new Map(skillsToInstall.map(s => [s.name, s])).values());
+
+console.log('\n[+] Instalando ' + uniqueSkills.length + ' skill(s)...');
 console.log('[-] Destino: ' + targetBaseDir + '\n');
 
 function copyDirRecursive(src, dest) {
@@ -67,19 +94,12 @@ function copyDirRecursive(src, dest) {
 }
 
 try {
-  let count = 0;
-  for (const cat of categoriesToInstall) {
-    const catDir = path.join(SKILLS_BASE_DIR, cat);
-    const skillDirs = fs.readdirSync(catDir, { withFileTypes: true }).filter(d => d.isDirectory());
-    for (const skill of skillDirs) {
-      const srcSkillPath = path.join(catDir, skill.name);
-      const destSkillPath = path.join(targetBaseDir, skill.name);
-      copyDirRecursive(srcSkillPath, destSkillPath);
-      console.log('  OK Instalada: ' + skill.name + ' (' + cat + ')');
-      count++;
-    }
+  for (const skill of uniqueSkills) {
+    const destSkillPath = path.join(targetBaseDir, skill.name);
+    copyDirRecursive(skill.srcPath, destSkillPath);
+    console.log('  OK Instalada: ' + skill.name + ' (' + skill.category + ')');
   }
-  console.log('\n[V] Exito: ' + count + ' skill(s) instaladas correctamente.\n');
+  console.log('\n[V] Exito: ' + uniqueSkills.length + ' skill(s) instaladas correctamente.\n');
 } catch (err) {
   console.error('[X] Error durante la instalacion:', err);
   process.exit(1);
