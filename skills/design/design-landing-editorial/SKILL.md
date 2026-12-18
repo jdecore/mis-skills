@@ -27,3 +27,9 @@ Parte del sistema `mis-skills`: **sobriedad radical, 90% lienzo neutro, cero gra
 
 ## 4. Prohibido (Anti-Slop)
 - Cero sombras flotantes (`box-shadow` pesadas), cero glassmorphism en tarjetas de marketing, cero gradientes morado/cian detrás de texto, cero tablas de precios saturadas en el hero.
+
+
+## Extensión HermesAgent + OpenCode (Landing Clara → App Oscura)
+- **Geometría `0px` estricta (OpenCode):** cero píldoras, cero cards redondeadas; botones rectangulares sólidos (`#0000F2` o `#161616`) con `outline-offset: 2px` en hover.
+- **Color con vida (HermesAgent):** alternar bandas `#F2F2F2` (claro editorial) con bloques de marca `#0000F2` (cobalto eléctrico) y arte ASCII/dithered a color o duotono en marcos `0px`.
+- **Transición Landing → App:** la landing usa modo claro (`#F2F2F2` + `#0000F2`), y al entrar a la app / producto interactivo cambia limpiamente a superficie oscura (`#0D1020` / `#19192F` / `#000000` OLED).

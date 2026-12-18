@@ -27,3 +27,8 @@ Parte del sistema `mis-skills`: **precisión editorial, contraste alto, geometr�
 ## 4. Prohibido (Anti-Slop)
 - **Prohibido botones píldora (`999px`)** y tarjetas SaaS burbujeantes (`rounded-2xl` con sombras).
 - Prohibido glows neón, blobs 3D decorativos o iconos encerrados en círculos de colores en cada feature.
+
+
+## Extensión HermesAgent + OpenCode (Web App Oscura `0px`)
+- **Transición desde Landing Clara:** mientras la landing es clara (`#F2F2F2`), la web app entra en modo oscuro (`#0D1020` / `#19192F` / `#0C0C0C`) con divisores `1px` (`#2E2E2E`), botones cuadrados `0px` y un solo acento eléctrico (`#0000F2` / `#4F8BFF`).
+- **Metadatos técnicos:** usar prefijos `//`, índices `[1]`, `[2]` y tabs con línea inferior `2px` sin cápsulas.

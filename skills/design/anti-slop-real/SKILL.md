@@ -83,3 +83,20 @@ Toda web construida con esta skill debe ser igual de clara para humanos y para a
 3. [ ] ¿Se eliminó todo `text-xs` (`12px`) y cualquier subtítulo pequeño junto al logo?
 4. [ ] ¿Cada panel cuenta un paso claro de la historia con tipografía nativa gruesa (`Helvetica Neue Heavy`) y mediana (`16px+`)?
 5. [ ] ¿Incluye `HUMAN | AGENT`, `/llms.txt`, `JSON-LD` y `AGENTS.md`?
+
+
+---
+
+## 7. Extensión OpenCode — Botones Cuadrados (`0px`) y Textura Técnica (Cero Aburrimiento)
+
+Inspirado en `opencode.ai` para que las interfaces tengan carácter técnico y alto oficio **sin caer en píldoras ni cards redondeadas**:
+
+* **Geometría estricta `0px` (`border-radius: 0`):**
+  * **Botones rectangulares afilados (`0px`)** en lugar de píldoras: fondo sólido `#161616` (claro) / `#FAFAFA` (oscuro) con texto invertido, o secundario `#EEEEEE` / `#242424`.
+  * **Hover firma:** `outline: 1px solid #3B5CF6; outline-offset: 2px;` (en oscuro `#4F8BFF`) — sin *scale-bounce* ni sombras neón.
+  * **Tabs sin cápsulas:** borde inferior `1px`, y el tab activo con subrayado rígido `2px solid` en tinta fuerte.
+* **Textura técnica / CAD que da vida sin distraer:**
+  * Índices monoespaciados en navegación y listas (`[1]`, `[2]`, `[-]`, `[ ]`).
+  * Grids tipo bento con divisores `1px solid` (`#E0E0E0` claro / `#2E2E2E` oscuro) y `gap: 0`.
+  * Un solo acento eléctrico disciplinado (`#3B5CF6` / `#4F8BFF`) reservado para estados activos, focus, links y badges rectangulares `NEW`.
+  * Tipografía dual: monoespaciada (`OpenMono` / `Consolas` / `Menlo`) para titulares, botones, KPIs y navegación; sans limpia (`Inter` / sistema) para párrafos.

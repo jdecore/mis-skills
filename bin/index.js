@@ -11,6 +11,8 @@ const SKILLS_BASE_DIR = path.resolve(__dirname, '../skills');
 const args = process.argv.slice(2);
 const isGlobal = args.includes('--global') || args.includes('-g');
 const isAll = args.includes('--all') || args.includes('all');
+const isList = args.includes('--list') || args.includes('-l');
+const isJson = args.includes('--json');
 const help = args.includes('--help') || args.includes('-h');
 
 const availableCategories = fs.readdirSync(SKILLS_BASE_DIR, { withFileTypes: true })
@@ -30,11 +32,28 @@ for (const cat of availableCategories) {
   }
 }
 
+if (isList) {
+  const list = Array.from(skillIndex.values()).map(({ name, category, srcPath }) => ({
+    name,
+    category,
+    path: srcPath,
+  }));
+  if (isJson) {
+    console.log(JSON.stringify({ count: list.length, skills: list }, null, 2));
+  } else {
+    console.log(`\nSkills disponibles (${list.length}):`);
+    list.forEach(s => console.log(`  - ${s.name} (${s.category})`));
+    console.log('');
+  }
+  process.exit(0);
+}
+
 if (help) {
   console.log('\n--- Mis Skills Installer (CLI Multi-Skill) ---\n');
   console.log('Instala skills individuales o por categoria para Antigravity / Gemini CLI / Claude Code.\n');
   console.log('Uso:');
-  console.log('  npx github:jdecore/mis-skills [skill|categoria|--all] [--global]\n');
+  console.log('  npx github:jdecore/mis-skills [skill|categoria|--all] [--global]');
+  console.log('  npx github:jdecore/mis-skills --list [--json]\n');
   console.log('Categorias disponibles:');
   availableCategories.forEach(c => console.log('  - ' + c));
   console.log('\nSkills individuales disponibles:');
