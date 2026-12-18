@@ -1,7 +1,7 @@
 {
   "name": "mis-skills",
-  "version": "1.1.0",
-  "description": "CLI para instalar skills personalizadas (anti-slop-real, design, testing, qa, security) en cualquier proyecto o globalmente para Antigravity / Gemini CLI / Claude Code",
+  "version": "1.2.0",
+  "description": "CLI para instalar skills personalizadas (design-landing-editorial, design-web-minimal, design-mobile-app, design-video-editorial, anti-slop-real, testing, qa, security) en cualquier proyecto o globalmente",
   "bin": {
     "mis-skills": "./bin/index.js"
   },
